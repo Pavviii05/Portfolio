@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavithra U | Portfolio</title>
+    <!-- Animate.css for subtle entry transitions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --bg-beige-light: #fdfbf7;
+            --bg-beige-dark: #f4efe6;
+            --accent-terracotta: #c27d58;
+            --accent-slate: #3d4a54;
+            --text-dark: #2c2621;
+            --text-muted: #6e645a;
+            --border-beige: #e9e2d5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-beige-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* Fixed Left Navigation Bar */
+        aside {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background-color: var(--bg-beige-dark);
+            color: var(--text-dark);
+            padding: 2.5rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+            border-right: 1px solid var(--border-beige);
+        }
+
+        .nav-profile h2 {
+            color: var(--accent-slate);
+            font-size: 1.6rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-profile p {
+            color: var(--accent-terracotta);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            position: relative;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: var(--accent-slate);
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        nav a:hover::before, nav a.active::before {
+            transform: translateX(0);
+        }
+
+        .nav-footer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Main Content Window */
+        main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+        }
+
+        section {
+            padding: 6rem 8% 4rem 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-beige);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--accent-slate);
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-terracotta);
+            border-radius: 2px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        section.visible h2::after {
+            width: 60px;
+        }
+
+        section:not(.visible) h2::after {
+            width: 0;
+        }
+
+        /* Hero Split Layout */
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            padding: 0;
+            border-bottom: 1px solid var(--border-beige);
+        }
+
+        .hero-left {
+            flex: 1.2;
+            background-color: var(--bg-beige-light);
+            padding: 4rem 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-left h1 {
+            font-size: 3.4rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--accent-slate);
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--accent-terracotta);
+            color: #ffffff;
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(194, 125, 88, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+
+        .btn:hover::before {
+            left: 130%;
+        }
+
+        .btn:hover {
+            background-color: #ae6944;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(194, 125, 88, 0.3);
+        }
+
+        .hero-right {
+            flex: 0.8;
+            background-color: var(--bg-beige-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+        }
+
+        /* Professional portrait frame */
+        .portrait-frame {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .portrait-frame::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent-terracotta), var(--accent-slate), var(--accent-terracotta));
+            opacity: 0.18;
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portrait-frame:hover::before {
+            opacity: 0.35;
+            transform: rotate(45deg);
+        }
+
+        .hero-right img {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid #ffffff;
+            object-fit: cover;
+            filter: grayscale(12%) contrast(1.03);
+            box-shadow: 0 15px 35px rgba(44, 38, 33, 0.15);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                        filter 0.6s ease;
+        }
+
+        .hero-right img:hover {
+            transform: scale(1.04);
+            filter: grayscale(0%) contrast(1.05);
+            box-shadow: 0 20px 45px rgba(44, 38, 33, 0.22);
+        }
+
+        /* Beige Cards Configuration */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-beige);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(44, 38, 33, 0.02);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(44, 38, 33, 0.08);
+            border-color: var(--accent-terracotta);
+        }
+
+        .company-tag {
+            display: inline-block;
+            background-color: var(--bg-beige-dark);
+            color: var(--text-dark);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-beige);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .card:hover .company-tag {
+            background-color: var(--accent-terracotta);
+            color: #fff;
+        }
+
+        .tech-tags {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--accent-terracotta);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card ul {
+            list-style-type: none;
+            margin: 1.25rem 0;
+        }
+
+        .card ul li {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--accent-terracotta);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover ul li::before {
+            transform: scale(1.2);
+        }
+
+        .card-links {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed var(--border-beige);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .card-links a {
+            font-size: 0.85rem;
+            color: var(--accent-slate);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .card-links a:hover {
+            color: var(--accent-terracotta);
+            text-decoration: underline;
+            transform: translateX(3px);
+        }
+
+        /* Grid Framework for Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-badge {
+            background: #ffffff;
+            border: 1px solid var(--border-beige);
+            padding: 1.25rem;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-badge:hover {
+            background-color: var(--accent-slate);
+            color: #ffffff;
+            border-color: var(--accent-slate);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(61, 74, 84, 0.18);
+        }
+
+        /* Certifications (kept consistent with existing theme) */
+        .section-description {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .certificate-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-beige);
+            padding: 1.75rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(44, 38, 33, 0.02);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(44, 38, 33, 0.08);
+            border-color: var(--accent-terracotta);
+        }
+
+        .certificate-card h3 {
+            color: var(--accent-slate);
+            margin-bottom: 0.75rem;
+        }
+
+        .certificate-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Media Queries for Viewport Adjustments */
+        @media (max-width: 1024px) {
+            aside {
+                width: 80px;
+                padding: 2rem 0.5rem;
+                align-items: center;
+            }
+            .nav-profile, .nav-footer {
+                display: none;
+            }
+            nav a {
+                font-size: 0;
+                padding: 1rem;
+                text-align: center;
+                border-radius: 50%;
+            }
+            nav a::before {
+                font-size: 1.2rem;
+                display: block;
+            }
+            nav a[href="#about"]::before { content: "👤"; }
+            nav a[href="#skills"]::before { content: "🛠️"; }
+            nav a[href="#internships"]::before { content: "💼"; }
+            nav a[href="#projects"]::before { content: "🚀"; }
+            nav a[href="#contact"]::before { content: "📞"; }
+
+            main {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .hero-right img, .portrait-frame {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            aside {
+                display: none;
+            }
+            main {
+                margin-left: 0;
+                width: 100%;
+            }
+            section {
+                padding: 4rem 6%;
+            }
+            .hero-left h1 {
+                font-size: 2.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Sticky Sidebar Navigation -->
+    <aside>
+        <div class="nav-profile">
+            <h2>Pavithra U</h2>
+            <p>Aspiring Software Engineer | MERN Stack Developer | React.js Enthusiast</p>
+        </div>
+        
+        <nav id="sidebar-nav">
+            <a href="#about" class="active">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#internships">Internships</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-footer">
+            <p>© 2026 Pavithra U</p>
+        </div>
+    </aside>
+
+    <main>
+        <!-- Hero Split Screen Presentation -->
+        <div id="about" class="hero">
+            <div class="hero-left animate__animated animate__fadeInLeft">
+    <h1>Software Engineer</h1>
+    <p>M.Sc. Information Technology graduate with a strong foundation in Java, Data Structures, Algorithms, and Object-Oriented Design. Passionate about solving real-world engineering problems through full-stack development, database design, and deep learning architectures.</p>
+    <a class="btn" href="/Portfolio/assets/Pavithra_U_Java_FullStack_Developer.pdf">Download Resume</a>
+</div>
+            <div class="hero-right animate__animated animate__fadeInRight">
+                <div class="portrait-frame">
+                    <img src="assets/ChatGPT Image May 29, 2026, 03_08_07 PM.png" alt="Pavithra U">
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Narrative -->
+        <section id="summary-section">
+            <h2>About Me</h2>
+            <p style="font-size: 1.15rem; color: var(--text-dark); max-width: 850px; line-height: 1.8;">
+               
+I'm Pavithra U, an aspiring Software Developer and M.Sc. Information Technology graduate with hands-on experience in full-stack web development. I specialize in Java, Python, SQL, React.js, the MERN Stack, Spring Boot, and REST APIs, with a strong foundation in object-oriented programming and database management.
+
+During my internships, I developed billing automation systems, built responsive web applications, integrated REST APIs, and optimized database performance using Agile development practices. I have also worked on machine learning projects, applying Python to solve real-world problems through data analysis and predictive models.
+
+I enjoy building scalable, user-centric applications, writing clean and efficient code, and continuously learning new technologies. My goal is to contribute to innovative software solutions while growing as a full-stack software engineer.
+
+            </p>
+        </section>
+
+        <!-- Technical Skills -->
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-badge">Java</div>
+        <div class="skill-badge">Python</div>
+        <div class="skill-badge">JavaScript</div>
+        <div class="skill-badge">HTML & CSS</div>
+        <div class="skill-badge">MongoDB</div>
+        <div class="skill-badge">React.js</div>
+        <div class="skill-badge">MySQL & Oracle SQL</div>
+        <div class="skill-badge">RESTful API</div>
+        <div class="skill-badge">Express.js</div>
+        <div class="skill-badge">Node.js</div>
+        <div class="skill-badge">J2EE</div>
+        <div class="skill-badge">Git & GitHub</div>
+    </div>
+<h2>Non-Technical Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-badge">Problem Solving</div>
+        <div class="skill-badge">Communication</div>
+        <div class="skill-badge">Team Collaboration</div>
+        <div class="skill-badge">Adaptability</div>
+        <div class="skill-badge">Time Management</div>
+        <div class="skill-badge">Quick Learner</div>
+    </div>
+</section>
+
+        <!-- Industry Internships Section -->
+        <section id="internships">
+            <h2>Internship Work Showcase</h2>
+            <div class="cards">
+                <!-- Card 1 -->
+                <div class="card">
+                    <span class="company-tag">Jan 2026 – Mar 2026</span>
+                    <h3>Assistant Software Engineer Intern</h3>
+                    <p style="font-weight: 600; color: var(--accent-slate); margin-bottom: 0.5rem;">The New Indian Express</p>
+                    <ul>
+                        <li>Applied OOP design principles to engineer complete Java billing modules using Spring Boot ecosystems.</li>
+                        <li>Designed relational schemas and wrote optimized querying code inside operational MySQL layers.</li>
+                        <li>Integrated analytical automation engines through Jasper Soft Studio to simplify internal billing generation.</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="assets/pavithrau_2413712080014_ppt.pptx" download>📁 Presentation PPT</a>
+                        <a href="assets/PAVITHRAU_MAJOR_PROJECT_TNIE.pdf" target="_blank">📄 Documentation</a>
+                        <a href="assets/acceptance_indian_express.pdf" target="_blank">📄 Certificate</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <span class="company-tag">Apr 2025 – Jun 2025</span>
+                    <h3>React Developer Intern</h3>
+                    <p style="font-weight: 600; color: var(--accent-slate); margin-bottom: 0.5rem;">Rank Raze</p>
+                    <ul>
+                        <li>Built performant web interfaces incorporating state containers using functional React.js structures.</li>
+                        <li>Coordinated build deployments over team version matrices via Git revision management.</li>
+			<li>gained hands-on experience in frontend development, and enhanced my understanding of modern web development practices by delivering clean, maintainable, and efficient code.</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="assets/rankraze_internship_ppt.pptx" download>📁 Presentation PPT</a>
+                        <a href="assets/rankraze_inteenship_PAVITHRA U.pdf" target="_blank">📄 Documentation</a>
+                        <a href="assets/acceptance_letter_pavithrau.pdf" target="_blank">📄 Certification</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <span class="company-tag">Apr 2023 – May 2023</span>
+                    <h3>Web Developer Intern</h3>
+                    <p style="font-weight: 600; color: var(--accent-slate); margin-bottom: 0.5rem;">Cloud Career Solution</p>
+                    <ul>
+                        <li>Engineered responsive client layouts from visual concepts using standard HTML, CSS, and modern JavaScript algorithms.</li>
+			<li>Developed interactive and dynamic web features using modern JavaScript (ES6+), improving user experience and application responsiveness.</li>
+			<li>Implemented DOM manipulation and API integration using JavaScript .</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="assets/Internship_Certificate.pdf" download>📁 Certificate</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Project Matrix -->
+        <section id="projects">
+            <h2>Key Engineering Projects</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Circulation Bill Generator of The New Indian Express</h3>
+                    <div class="tech-tags">Java • Spring Boot • OOP • MySQL</div>
+                    <ul>
+                        <li>Engineered end-to-end multi-tier accounting architectures using Java/Spring Boot frameworks.</li>
+                        <li>Created programmatic data validation schemas linked to structural tables built inside MySQL relational pools.</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="https://github.com/pavithraudayabaskar" target="_blank">Due to company confidentiality policies, the source code cannot be shared. Please refer to the project presentation (PPT) and project documentation for an overview of the work, features, implementation approach, and contributions.</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>MERN Platform Integration (Ongoing)</h3>
+                    <div class="tech-tags">MongoDB • Express.js • React • Node.js</div>
+                    <ul>
+                        <li>Contributing to the development of a MERN stack application (70% completed).</li>
+  			<li>Building responsive frontend interfaces using React.js.</li>
+  			<li>Integrating RESTful APIs with the frontend.</li>
+  			<li>Testing and validating APIs using Postman.</li></ul>
+                    <div class="card-links">
+                        <a href="https://github.com/Pavviii05/mernstack" target="_blank">🔗 GitHub Codebase</a>
+                    </div>
+                </div>
+	         <div class="card">
+                    <h3>Community Connect</h3>
+                    <div class="tech-tags">•React • Node.js •EmailAPI</div>
+                    <ul>
+  			<li>Developed a fully responsive community platform using React.js with reusable components and React Hooks.</li>
+  			<li>Implemented CRUD operations and state management using React Hooks and Local Storage for persistent data.</li>
+  			<li>Built features such as user registration, community posts, search, filtering, and interactive user interfaces.</li>
+ 
+		</ul>
+		    <div class="card-links">
+                        <a href="https://github.com/Pavviii05/CommunityConnect-react-" target="_blank">🔗 GitHub Codebase</a>
+                    </div>
+		</div>
+
+
+                <div class="card">
+                    <h3>AnimalSoundNet</h3>
+                    <div class="tech-tags">Python • Deep Learning • Neural Networks</div>
+                    <ul>
+    <li>Developed an animal sound detection system using a CNN model trained on Kaggle WAV audio datasets.</li>
+    <li>Processed and classified animal sounds through feature extraction and deep learning techniques.</li>
+    <li>Implemented audio file upload functionality to predict the corresponding animal in real time.</li>
+</ul>
+                    <div class="card-links">
+                       <a href="assets/Animal_Sound.csv" target="_blank">🔗 Dataset</a>
+                        <a href="https://github.com/pavithraudayabaskar" target="_blank">🔗 GitHub Codebase</a>
+
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Cybercrime Analysis</h3>
+                    <div class="tech-tags">Python • Scikit-Learn • Support Vector Machine</div>
+                    <ul>
+    <li>Analyzed India's 2019–2021 cybercrime datasets using machine learning techniques.</li>
+    <li>Evaluated SVM, Decision Tree, and Random Forest algorithms for prediction.</li>
+    <li>Selected SVM as the final model based on its superior accuracy and performance.</li>
+</ul>
+                    <div class="card-links">
+			<a href="assets/finaloutput.csv.xlsx" target="_blank">🔗 Dataset</a>
+                        <a href="assets/SVM.ipynb" target="_blank">🔗  Codebase</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Certifications -->
+<section id="certifications">
+    <h2>Professional Certifications</h2>
+    <p class="section-description">
+        Successfully completed industry-recognized certification programs to strengthen my skills in cloud computing,
+        full-stack web development, and AI-powered prompt engineering.
+    </p>
+
+    <div class="certificates-grid">
+
+        <!-- AWS Cloud -->
+        <div class="certificate-card">
+            <h3>AWS Cloud Certification</h3>
+            <p>
+                Completed an official AWS certification covering cloud computing fundamentals,
+                core AWS services, security, storage, and deployment concepts.
+            </p>
+
+            <!-- Add your certificate PDF here -->
+            <a href="assets/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20251008-31-800sd9.pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>        
+        <!-- NASSCOM MERN -->
+        <div class="certificate-card">
+            <h3>MERN Stack Development</h3>
+            <p>
+                Completed the NASSCOM certification in MERN Stack Development,
+                covering MongoDB, Express.js, React.js, Node.js, REST APIs, and
+                full-stack application development.
+            </p>
+
+            <a href="assets/PAVITHRA+U_152638781.pdf (1).pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+        <!-- NASSCOM Prompt Engineering -->
+        <div class="certificate-card">
+            <h3>Prompt Engineering</h3>
+            <p>
+                Earned the NASSCOM Prompt Engineering certification by learning
+                effective prompt design, AI workflows, and practical applications
+                of generative AI tools.
+            </p>
+
+            <a href="assets/PAVITHRA-U_152704156.pdf.pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+    </div>
+</section>
+
+        <!-- Access / Messaging Section -->
+        <section id="contact">
+            <h2>Contact</h2>
+                 <div style="font-size: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                <p>📧 Email: <a href="mailto:pavithraudayabaskar@gmail.com" style="color: var(--accent-terracotta); text-decoration: none; font-weight: 600;">pavithraudayabaskar@gmail.com</a></p>
+                <p>📍 Location: Chennai, Tamil Nadu, India</p>
+                <p>🔗 LinkedIn: <a href="https://linkedin.com/in/pavithraudayabaskar" target="_blank" style="color: var(--accent-terracotta); text-decoration: none; font-weight: 600;">linkedin.com/in/pavithraudayabaskar</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scroll Monitor for Active Anchor State Management & Animation Injection -->
+    <script>
+        const sections = document.querySelectorAll('section, .hero');
+        const navLinks = document.querySelectorAll('#sidebar-nav a');
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.2,
+            rootMargin: "0px 0px -40px 0px"
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    const id = entry.target.getAttribute('id');
+                    if (id) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+    </script>
+</body>
+</html>
